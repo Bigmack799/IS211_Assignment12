@@ -1,0 +1,9 @@
+[project]
+name = "IS211_Assignment 12"
+version = "0.1.0"
+description = "IS211 Assignment 12"
+requires-python = ">=3.13"
+dependencies = [
+    "requests",
+    "flask",
+]
