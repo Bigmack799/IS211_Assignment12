@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SQMS{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div>
+            <h1>Student Quiz Management System</h1>
+            <span>IS 211 | Academic Management Portal</span>
+        </div>
+
+        {% if session.get('logged_in') %}
+        <nav>
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages(
+            with_categories=true) %}
+
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>IS 211 | Week 12 Assignment</p>
+        <p>Student Quiz Management System</p>
+    </footer>
+
+</body>
+</html>
