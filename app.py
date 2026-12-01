@@ -9,6 +9,7 @@ import os
 import sqlite3
 from pathlib import Path
 from functools import wraps
+from datetime import date
 
 from flask import (
     Flask,
@@ -128,6 +129,151 @@ def dashboard():
         average_score=statistics["average_score"]
     )
 
+
+
+# Add a new student
+@app.route("/student/add", methods=["GET", "POST"])
+@login_required
+def add_student():
+
+    if request.method == "POST":
+
+        first_name = request.form.get(
+            "first_name", ""
+        ).strip()
+
+        last_name = request.form.get(
+            "last_name", ""
+        ).strip()
+
+        # Validate required fields
+        if not first_name or not last_name:
+            flash(
+                "First name and last name are required.",
+                "error"
+            )
+
+            return render_template(
+                "add_student.html"
+            )
+
+        db = get_db()
+
+        try:
+            # Insert student into the database
+            db.execute(
+                """
+                INSERT INTO students (
+                    first_name,
+                    last_name
+                )
+                VALUES (?, ?)
+                """,
+                (first_name, last_name)
+            )
+
+            db.commit()
+
+            flash(
+                f"{first_name} {last_name} "
+                "has been successfully added.",
+                "success"
+            )
+
+            return redirect(url_for("dashboard"))
+
+        except sqlite3.Error:
+            db.rollback()
+
+            flash(
+                "Unable to add student. Please try again.",
+                "error"
+            )
+
+    return render_template("add_student.html")
+
+
+# Add a new quiz
+@app.route("/quiz/add", methods=["GET", "POST"])
+@login_required
+def add_quiz():
+
+    if request.method == "POST":
+
+        subject = request.form.get(
+            "subject", ""
+        ).strip()
+
+        num_questions = request.form.get(
+            "num_questions", ""
+        ).strip()
+
+        quiz_date = request.form.get(
+            "quiz_date", ""
+        ).strip()
+
+        # Validate required fields
+        if not subject or not num_questions or not quiz_date:
+            flash(
+                "All fields are required.",
+                "error"
+            )
+
+            return render_template("add_quiz.html")
+
+        # Validate number of questions and quiz date
+        try:
+            num_questions = int(num_questions)
+
+            if num_questions <= 0:
+                raise ValueError
+
+            quiz_date = date.fromisoformat(
+                quiz_date
+            ).isoformat()
+
+        except ValueError:
+            flash(
+                "Enter a positive number of questions "
+                "and a valid quiz date.",
+                "error"
+            )
+
+            return render_template("add_quiz.html")
+
+        db = get_db()
+
+        try:
+            db.execute(
+                """
+                INSERT INTO quizzes (
+                    subject,
+                    num_questions,
+                    quiz_date
+                )
+                VALUES (?, ?, ?)
+                """,
+                (subject, num_questions, quiz_date)
+            )
+
+            db.commit()
+
+            flash(
+                f"Quiz '{subject}' has been successfully added.",
+                "success"
+            )
+
+            return redirect(url_for("dashboard"))
+
+        except (sqlite3.Error, OverflowError):
+            db.rollback()
+
+            flash(
+                "Unable to add quiz. Please check your input.",
+                "error"
+            )
+
+    return render_template("add_quiz.html")
 
 
 # Teacher logout

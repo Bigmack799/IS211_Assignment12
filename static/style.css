@@ -351,3 +351,83 @@ tbody tr:hover {
         font-size: 20px;
     }
 }
+
+/* =====================================
+   Student and Quiz Management Forms
+   ===================================== */
+
+.form-card {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--teal);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(20, 45, 76, 0.08);
+}
+
+.form-card h2 {
+    color: var(--navy);
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.form-description {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-actions .btn-primary {
+    flex: 1;
+    width: auto;
+}
+
+.btn-action {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.btn-action:hover {
+    background: var(--navy);
+}
+
+.btn-secondary {
+    background: var(--background);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}

@@ -49,12 +49,25 @@
 <!-- Student roster -->
 <section class="panel data-panel">
 
-    <div class="section-heading">
-        <div>
-            <h3>Student Roster</h3>
-            <p>Students currently enrolled in the class.</p>
-        </div>
+<div class="section-heading">
+
+    <div>
+        <h3>Student Roster</h3>
+
+        <p>
+            Students currently enrolled in the class.
+        </p>
     </div>
+
+    <a href="{{ url_for('add_student') }}"
+       class="btn btn-action">
+
+        + Add Student
+
+    </a>
+
+</div>
+
 
     {% if students %}
 
@@ -88,13 +101,26 @@
 
 <!-- Class quizzes -->
 <section class="panel data-panel">
+    
+<div class="section-heading">
 
-    <div class="section-heading">
-        <div>
-            <h3>Class Quizzes</h3>
-            <p>Quizzes currently available in the class.</p>
-        </div>
+    <div>
+        <h3>Class Quizzes</h3>
+
+        <p>
+            Quizzes currently available in the class.
+        </p>
     </div>
+
+    <a href="{{ url_for('add_quiz') }}"
+       class="btn btn-action">
+
+        + Add Quiz
+
+    </a>
+
+</div>
+
 
     {% if quizzes %}
 

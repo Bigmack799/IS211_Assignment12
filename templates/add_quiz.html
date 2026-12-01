@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Add Quiz | SQMS{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <span class="eyebrow">
+        QUIZ MANAGEMENT
+    </span>
+
+    <h2>Add Quiz</h2>
+
+    <p class="form-description">
+        Create a new quiz for the class.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('add_quiz') }}">
+
+        <div class="form-group">
+
+            <label for="subject">
+                Quiz Subject
+            </label>
+
+            <input type="text"
+                   id="subject"
+                   name="subject"
+                   placeholder="Enter quiz subject"
+                   value="{{ request.form.get('subject', '') }}"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="num_questions">
+                Number of Questions
+            </label>
+
+            <input type="number"
+                   id="num_questions"
+                   name="num_questions"
+                   placeholder="Enter number of questions"
+                   min="1"
+                   step="1"
+                   value="{{ request.form.get('num_questions', '') }}"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="quiz_date">
+                Quiz Date
+            </label>
+
+            <input type="date"
+                   id="quiz_date"
+                   name="quiz_date"
+                   value="{{ request.form.get('quiz_date', '') }}"
+                   required>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Add Quiz
+            </button>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+    <p class="form-note">
+        Quiz IDs are automatically assigned
+        by the database.
+    </p>
+
+</div>
+
+{% endblock %}
