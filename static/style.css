@@ -431,3 +431,51 @@ tbody tr:hover {
         width: 100%;
     }
 }
+
+/* =====================================
+   Student Result Action Buttons
+   ===================================== */
+
+.btn-small {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #e8f3f2;
+    color: var(--teal);
+    border: 1px solid #c5e2df;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-small:hover {
+    background: var(--teal);
+    color: var(--white);
+}
+
+/* =====================================
+   Dashboard Result Management
+   ===================================== */
+
+.dashboard-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+select {
+    background-color: var(--white);
+    color: var(--text);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

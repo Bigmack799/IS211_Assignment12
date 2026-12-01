@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Results | SQMS{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+
+    <span class="eyebrow">
+        STUDENT PERFORMANCE
+    </span>
+
+    <h2>
+        {{ student.first_name }}
+        {{ student.last_name }}
+    </h2>
+
+    <p>Student ID: {{ student.student_id }}</p>
+
+</div>
+
+<!-- Individual student performance metrics -->
+<div class="metrics-grid">
+
+    <div class="metric-card">
+
+        <span class="metric-label">
+            Recorded Results
+        </span>
+
+        <h3>{{ total_results }}</h3>
+
+        <p>Total graded quizzes</p>
+
+    </div>
+
+    <div class="metric-card">
+
+        <span class="metric-label">
+            Average Score
+        </span>
+
+        {% if average_score is not none %}
+
+            <h3>
+                {{ "%.1f"|format(average_score) }}%
+            </h3>
+
+        {% else %}
+
+            <h3>N/A</h3>
+
+        {% endif %}
+
+        <p>Mean recorded quiz score</p>
+
+    </div>
+
+</div>
+
+<!-- Student quiz results -->
+<section class="panel data-panel">
+
+    <div class="section-heading">
+
+        <div>
+            <h3>Quiz Results</h3>
+
+            <p>
+                Academic performance and recorded
+                quiz grades.
+            </p>
+        </div>
+
+    </div>
+
+    {% if results %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Quiz ID</th>
+                    <th>Subject</th>
+                    <th>Questions</th>
+                    <th>Quiz Date</th>
+                    <th>Score</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for result in results %}
+
+                <tr>
+
+                    <td>{{ result.quiz_id }}</td>
+
+                    <td>{{ result.subject }}</td>
+
+                    <td>{{ result.num_questions }}</td>
+
+                    <td>{{ result.quiz_date }}</td>
+
+                    <td>
+                        <strong>
+                            {{ result.score }}%
+                        </strong>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <strong>No Results</strong>
+
+            <p>
+                No quiz results have been recorded
+                for this student.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<a href="{{ url_for('dashboard') }}"
+   class="btn btn-action">
+
+    &larr; Back to Dashboard
+
+</a>
+
+{% endblock %}

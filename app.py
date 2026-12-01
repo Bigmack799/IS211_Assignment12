@@ -95,7 +95,6 @@ def login():
     return render_template("login.html")
 
 
-
 # Teacher dashboard
 @app.route("/dashboard")
 @login_required
@@ -128,7 +127,6 @@ def dashboard():
         total_results=statistics["total_results"],
         average_score=statistics["average_score"]
     )
-
 
 
 # Add a new student
@@ -275,6 +273,194 @@ def add_quiz():
 
     return render_template("add_quiz.html")
 
+
+# View an individual student's quiz results
+@app.route("/student/<int:id>")
+@login_required
+def student_results(id):
+
+    db = get_db()
+
+    # Retrieve the selected student
+    student = db.execute(
+        """
+        SELECT *
+        FROM students
+        WHERE student_id = ?
+        """,
+        (id,)
+    ).fetchone()
+
+    # Handle invalid student IDs
+    if student is None:
+        flash("Student not found.", "error")
+        return redirect(url_for("dashboard"))
+
+    # Retrieve quiz results using a SQL JOIN
+    results = db.execute(
+        """
+        SELECT
+            quizzes.quiz_id,
+            quizzes.subject,
+            quizzes.num_questions,
+            quizzes.quiz_date,
+            results.score
+        FROM results
+        INNER JOIN quizzes
+            ON results.quiz_id = quizzes.quiz_id
+        WHERE results.student_id = ?
+        ORDER BY quizzes.quiz_date DESC
+        """,
+        (id,)
+    ).fetchall()
+
+    # Calculate the student's average score
+    average_score = None
+
+    if results:
+        average_score = sum(
+            result["score"] for result in results
+        ) / len(results)
+
+    return render_template(
+        "student_results.html",
+        student=student,
+        results=results,
+        total_results=len(results),
+        average_score=average_score
+    )
+
+# Add a student's quiz result
+@app.route("/results/add", methods=["GET", "POST"])
+@login_required
+def add_result():
+
+    db = get_db()
+
+    # Retrieve students for the dropdown menu
+    students = db.execute("""
+        SELECT *
+        FROM students
+        ORDER BY last_name, first_name
+    """).fetchall()
+
+    # Retrieve quizzes for the dropdown menu
+    quizzes = db.execute("""
+        SELECT *
+        FROM quizzes
+        ORDER BY quiz_date DESC
+    """).fetchall()
+
+    if request.method == "POST":
+
+        student_id = request.form.get(
+            "student_id", ""
+        )
+
+        quiz_id = request.form.get(
+            "quiz_id", ""
+        )
+
+        score = request.form.get(
+            "score", ""
+        )
+
+        try:
+            student_id = int(student_id)
+            quiz_id = int(quiz_id)
+            score = int(score)
+
+            if not 0 <= score <= 100:
+                raise ValueError
+
+        except ValueError:
+
+            flash(
+                "Select a student and quiz, and enter "
+                "a whole-number score between 0 and 100.",
+                "error"
+            )
+
+            return render_template(
+                "add_result.html",
+                students=students,
+                quizzes=quizzes
+            )
+
+        # Verify that the selected student exists
+        if not any(
+            student["student_id"] == student_id
+            for student in students
+        ):
+            flash("Selected student does not exist.", "error")
+
+            return render_template(
+                "add_result.html",
+                students=students,
+                quizzes=quizzes
+            )
+
+        # Verify that the selected quiz exists
+        if not any(
+            quiz["quiz_id"] == quiz_id
+            for quiz in quizzes
+        ):
+            flash("Selected quiz does not exist.", "error")
+
+            return render_template(
+                "add_result.html",
+                students=students,
+                quizzes=quizzes
+            )
+
+        try:
+
+            db.execute(
+                """
+                INSERT INTO results (
+                    student_id,
+                    quiz_id,
+                    score
+                )
+                VALUES (?, ?, ?)
+                """,
+                (student_id, quiz_id, score)
+            )
+
+            db.commit()
+
+            flash(
+                "Quiz result has been successfully recorded.",
+                "success"
+            )
+
+            return redirect(url_for("dashboard"))
+
+        except sqlite3.IntegrityError:
+
+            db.rollback()
+
+            flash(
+                "A result already exists for this "
+                "student and quiz, or the record is invalid.",
+                "error"
+            )
+
+        except sqlite3.Error:
+
+            db.rollback()
+
+            flash(
+                "Unable to save quiz result. "
+                "Please try again.",
+                "error"
+            )
+
+    return render_template(
+        "add_result.html",
+        students=students,
+        quizzes=quizzes
+    )
 
 # Teacher logout
 @app.route("/logout", methods=["POST"])

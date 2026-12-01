@@ -6,9 +6,32 @@
 {% block content %}
 
 <div class="dashboard-heading">
-    <span class="eyebrow">TEACHER PORTAL</span>
-    <h2>Teacher Dashboard</h2>
-    <p>Welcome, {{ session.get('username') }}.</p>
+
+    <span class="eyebrow">
+        TEACHER PORTAL
+    </span>
+
+    <div class="dashboard-title-row">
+
+        <div>
+
+            <h2>Teacher Dashboard</h2>
+
+            <p>
+                Welcome, {{ session.get('username') }}.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('add_result') }}"
+           class="btn btn-action">
+
+            + Add Quiz Result
+
+        </a>
+
+    </div>
+
 </div>
 
 <!-- Class performance metrics -->
@@ -78,6 +101,7 @@
                     <th>Student ID</th>
                     <th>First Name</th>
                     <th>Last Name</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -87,6 +111,12 @@
                     <td>{{ student.student_id }}</td>
                     <td>{{ student.first_name }}</td>
                     <td>{{ student.last_name }}</td>
+                    <td>
+                        <a href="{{ url_for('student_results', id=student.student_id) }}"
+                           class="btn btn-small">
+                            View Results
+                        </a>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
