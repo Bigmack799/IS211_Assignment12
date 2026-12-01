@@ -462,6 +462,104 @@ def add_result():
         quizzes=quizzes
     )
 
+# Delete a student and associated quiz results
+@app.route("/student/<int:id>/delete", methods=["POST"])
+@login_required
+def delete_student(id):
+
+    db = get_db()
+
+    try:
+        cursor = db.execute(
+            "DELETE FROM students WHERE student_id = ?",
+            (id,)
+        )
+
+        db.commit()
+
+        if cursor.rowcount:
+            flash(
+                "Student and associated results deleted.",
+                "success"
+            )
+        else:
+            flash("Student not found.", "error")
+
+    except sqlite3.Error:
+        db.rollback()
+        flash("Unable to delete student.", "error")
+
+    return redirect(url_for("dashboard"))
+
+
+# Delete a quiz and associated results
+@app.route("/quiz/<int:id>/delete", methods=["POST"])
+@login_required
+def delete_quiz(id):
+
+    db = get_db()
+
+    try:
+        cursor = db.execute(
+            "DELETE FROM quizzes WHERE quiz_id = ?",
+            (id,)
+        )
+
+        db.commit()
+
+        if cursor.rowcount:
+            flash(
+                "Quiz and associated results deleted.",
+                "success"
+            )
+        else:
+            flash("Quiz not found.", "error")
+
+    except sqlite3.Error:
+        db.rollback()
+        flash("Unable to delete quiz.", "error")
+
+    return redirect(url_for("dashboard"))
+
+
+# Delete an individual student's quiz result
+@app.route(
+    "/results/<int:student_id>/<int:quiz_id>/delete",
+    methods=["POST"]
+)
+@login_required
+def delete_result(student_id, quiz_id):
+
+    db = get_db()
+
+    try:
+        cursor = db.execute(
+            """
+            DELETE FROM results
+            WHERE student_id = ?
+            AND quiz_id = ?
+            """,
+            (student_id, quiz_id)
+        )
+
+        db.commit()
+
+        if cursor.rowcount:
+            flash(
+                "Quiz result successfully deleted.",
+                "success"
+            )
+        else:
+            flash("Quiz result not found.", "error")
+
+    except sqlite3.Error:
+        db.rollback()
+        flash("Unable to delete quiz result.", "error")
+
+    return redirect(
+        url_for("student_results", id=student_id)
+    )
+
 # Teacher logout
 @app.route("/logout", methods=["POST"])
 @login_required

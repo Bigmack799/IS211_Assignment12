@@ -479,3 +479,36 @@ select {
     }
 
 }
+
+
+/* =====================================
+   Record Deletion Actions
+   ===================================== */
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.table-actions form {
+    margin: 0;
+}
+
+.btn-danger {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+    color: var(--white);
+}

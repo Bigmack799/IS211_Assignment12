@@ -89,6 +89,7 @@
                     <th>Questions</th>
                     <th>Quiz Date</th>
                     <th>Score</th>
+                    <th>Actions</th>
                 </tr>
 
             </thead>
@@ -111,6 +112,24 @@
                         <strong>
                             {{ result.score }}%
                         </strong>
+                    </td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('delete_result',
+                                      student_id=student.student_id,
+                                      quiz_id=result.quiz_id) }}"
+                              onsubmit="return confirm(
+                                  'Permanently delete this quiz result?'
+                              );">
+
+                            <button type="submit"
+                                    class="btn-danger">
+
+                                Delete
+
+                            </button>
+
+                        </form>
                     </td>
 
                 </tr>
