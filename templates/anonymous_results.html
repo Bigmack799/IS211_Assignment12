@@ -1,0 +1,200 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Anonymous Quiz Results | SQMS
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+
+    <span class="eyebrow">
+        ANONYMOUS QUIZ RESULTS
+    </span>
+
+    <h2>{{ quiz.subject }}</h2>
+
+    <p>
+        Quiz ID: {{ quiz.quiz_id }} |
+        Questions: {{ quiz.num_questions }} |
+        Date: {{ quiz.quiz_date }}
+    </p>
+
+</div>
+
+<!-- Anonymous quiz performance metrics -->
+<div class="metrics-grid">
+
+    <div class="metric-card">
+
+        <span class="metric-label">
+            Recorded Results
+        </span>
+
+        <h3>{{ statistics.total_results }}</h3>
+
+        <p>Total graded submissions</p>
+
+    </div>
+
+    <div class="metric-card">
+
+        <span class="metric-label">
+            Average Score
+        </span>
+
+        {% if statistics.average_score is not none %}
+
+            <h3>
+                {{ "%.1f"|format(statistics.average_score) }}%
+            </h3>
+
+        {% else %}
+
+            <h3>N/A</h3>
+
+        {% endif %}
+
+        <p>Mean quiz score</p>
+
+    </div>
+
+    <div class="metric-card">
+
+        <span class="metric-label">
+            Highest Score
+        </span>
+
+        {% if statistics.highest_score is not none %}
+
+            <h3>{{ statistics.highest_score }}%</h3>
+
+        {% else %}
+
+            <h3>N/A</h3>
+
+        {% endif %}
+
+        <p>Highest recorded grade</p>
+
+    </div>
+
+    <div class="metric-card">
+
+        <span class="metric-label">
+            Lowest Score
+        </span>
+
+        {% if statistics.lowest_score is not none %}
+
+            <h3>{{ statistics.lowest_score }}%</h3>
+
+        {% else %}
+
+            <h3>N/A</h3>
+
+        {% endif %}
+
+        <p>Lowest recorded grade</p>
+
+    </div>
+
+</div>
+
+<section class="panel data-panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h3>Anonymous Results</h3>
+
+            <p>
+                Student identities are not displayed.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if results %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Anonymous Entry</th>
+
+                    <th>Score</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for result in results %}
+
+                <tr>
+
+                    <td>Entry {{ loop.index }}</td>
+
+                    <td>
+                        <strong>
+                            {{ result.score }}%
+                        </strong>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <strong>No Results</strong>
+
+            <p>
+                No grades have been recorded
+                for this quiz.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% if session.get('logged_in') %}
+
+    <a href="{{ url_for('dashboard') }}"
+       class="btn btn-action">
+
+        &larr; Back to Dashboard
+
+    </a>
+
+{% else %}
+
+    <a href="{{ url_for('login') }}"
+       class="btn btn-action">
+
+        Teacher Login
+
+    </a>
+
+{% endif %}
+
+{% endblock %}

@@ -201,25 +201,39 @@
                     <td>{{ quiz.num_questions }}</td>
                     <td>{{ quiz.quiz_date }}</td>
 
+
 <td>
 
-    <form method="POST"
-          action="{{ url_for('delete_quiz',
-                  id=quiz.quiz_id) }}"
-          onsubmit="return confirm(
-              'Delete this quiz and all associated results?'
-          );">
+    <div class="table-actions">
 
-        <button type="submit"
-                class="btn-danger">
+        <a href="{{ url_for('anonymous_results',
+                   id=quiz.quiz_id) }}"
+           class="btn btn-small">
 
-            Delete
+            Anonymous Results
 
-        </button>
+        </a>
 
-    </form>
+        <form method="POST"
+              action="{{ url_for('delete_quiz',
+                      id=quiz.quiz_id) }}"
+              onsubmit="return confirm(
+                  'Delete this quiz and all associated results?'
+              );">
+
+            <button type="submit"
+                    class="btn-danger">
+
+                Delete
+
+            </button>
+
+        </form>
+
+    </div>
 
 </td>
+
 
                 </tr>
                 {% endfor %}

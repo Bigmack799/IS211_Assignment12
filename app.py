@@ -560,6 +560,58 @@ def delete_result(student_id, quiz_id):
         url_for("student_results", id=student_id)
     )
 
+# Display anonymous quiz results
+@app.route("/quiz/<int:id>/results/")
+def anonymous_results(id):
+
+    db = get_db()
+
+    # Retrieve quiz information
+    quiz = db.execute(
+        """
+        SELECT *
+        FROM quizzes
+        WHERE quiz_id = ?
+        """,
+        (id,)
+    ).fetchone()
+
+    # Handle nonexistent quizzes
+    if quiz is None:
+        return "Quiz not found.", 404
+
+    # Retrieve scores without student identities
+    results = db.execute(
+        """
+        SELECT score
+        FROM results
+        WHERE quiz_id = ?
+        ORDER BY score DESC
+        """,
+        (id,)
+    ).fetchall()
+
+    # Calculate quiz statistics
+    statistics = db.execute(
+        """
+        SELECT
+            COUNT(*) AS total_results,
+            AVG(score) AS average_score,
+            MAX(score) AS highest_score,
+            MIN(score) AS lowest_score
+        FROM results
+        WHERE quiz_id = ?
+        """,
+        (id,)
+    ).fetchone()
+
+    return render_template(
+        "anonymous_results.html",
+        quiz=quiz,
+        results=results,
+        statistics=statistics
+    )
+
 # Teacher logout
 @app.route("/logout", methods=["POST"])
 @login_required
