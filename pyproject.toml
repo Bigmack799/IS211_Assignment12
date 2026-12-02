@@ -1,9 +1,13 @@
 [project]
-name = "IS211_Assignment 12"
+name = "is211-assignment12"
 version = "0.1.0"
-description = "IS211 Assignment 12"
-requires-python = ">=3.13"
+description = "Student Quiz Management System - IS 211 Week 12 Assignment"
+readme = "README.md"
+requires-python = ">=3.12"
+
 dependencies = [
-    "requests",
-    "flask",
+    "Flask==3.1.3",
 ]
+
+[tool.setuptools]
+py-modules = ["app"]
